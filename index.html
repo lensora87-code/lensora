@@ -7,112 +7,25 @@
 <header><div class="logo"><b>LENSORA</b></div><div><a href="#" class="btn">سجل كمصور</a></div></header>
 <div class="hero"><h1>وثّق أجمل لحظاتك</h1><p>أفضل مصوري مصر في مكان واحد</p><div class="search"><input id="s" placeholder="دور باسم المصور أو المكان..."><button onclick="doSearch()">بحث</button></div></div>
 <div class="grid"><div class="card" data-name="أحمد السيد القاهرة"><img src="https://images.unsplash.com/photo-1606216794079-5b9b0d8c5e0a?w=400"><h3>أحمد السيد</h3><p>القاهرة - أفراح</p></div><div class="card" data-name="يوسف محمد الجيزة"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400"><h3>يوسف محمد</h3><p>الجيزة - سيشن</p></div><div class="card" data-name="نورهان علي الإسكندرية"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400"><h3>نورهان علي</h3><p>الإسكندرية - أفراح</p></div></div>
-<footer><h3 style="color:#D4AF37">LENSORA - لينسورا</h3><p>منصة مصرية تجمع بين أفضل المصورين والعملاء، عشان توثق أجمل لحظاتك.</p><p style="font-size:13px;color:#888">© 2026 LENSORA | الدفع عن طريق فودافون كاش</p></footer>
-<script>function doSearch(){let v=document.getElementById('s').value;document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.name.includes(v)?'block':'none'})}</script>
-<!-- Firebase Lensora -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<footer><h3 <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lensora - الرئيسية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:sans-serif;background:#09090b;color:white}</style>
+</head>
+<body class="text-center px-4 pt-16">
+<h1 class="text-5xl font-black">Lensora <span style="color:#C9A227">.</span></h1>
+<p class="text-zinc-400 mt-3">احجز مصورك في دقايق</p>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBCqM86B3R-oneDzNVBYhbjaIT3zKv_BHg",
-  authDomain: "lensora-1e8f2.firebaseapp.com",
-  projectId: "lensora-1e8f2",
-  storageBucket: "lensora-1e8f2.firebasestorage.app",
-  messagingSenderId: "1022861699560",
-  appId: "1:1022861699560:web:76d032368d88d1d7ec5c5d",
-  measurementId: "G-2ZV75C2GHP"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-window.lensoraAuth = auth;
-window.lensoraDB = db;
-window.loginGoogle = async ()=>{
-  try{ const p = new GoogleAuthProvider(); await signInWithPopup(auth,p); alert("دخلت ✅"); }
-  catch(e){ alert(e.message); }
-};
-window.saveBooking = async (name,date,details)=>{
-  try{ await addDoc(collection(db,"bookings"),{name,date,details,created:Date.now()}); alert("تم الحجز ✅"); }
-  catch(e){ alert("اعمل دخول الأول"); }
-};
-onAuthStateChanged(auth,(u)=>{ if(u) console.log("logged",u.email); });
-</script><script>
-// إصلاح أزرار لينسورا
-document.addEventListener('DOMContentLoaded', ()=>{
-  // 1. إضافة زرار حجز لكل كارت مصور
-  document.querySelectorAll('div').forEach(card=>{
-    if(card.textContent.includes('أفراح') || card.textContent.includes('سيشن')){
-      if(!card.querySelector('.bookBtn')){
-        let b = document.createElement('button');
-        b.className = 'bookBtn';
-        b.textContent = 'احجز دلوقتي';
-        b.style = 'background:#C9A227;color:black;padding:10px 18px;border-radius:999px;font-weight:900;margin:10px auto;display:block;width:80%;border:none';
-        b.onclick = ()=>{
-          let name = card.querySelector('h3')?.innerText || card.innerText.split('\n')[0] || 'مصور';
-          let date = prompt('اكتب تاريخ الجلسة، مثال: 10-1-2027');
-          if(date) window.saveBooking('عميل', date, 'حجز مع '+name);
-        };
-        card.appendChild(b);
-      }
-    }
-  });
-
-  // 2. إصلاح زرار سجل كمصور
-  let modal = document.createElement('div');
-  modal.id = 'photoModal';
-  modal.style = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;padding:20px';
-  modal.innerHTML = `<div style="background:white;color:black;border-radius:20px;padding:20px;width:100%;max-width:400px;text-align:center">
-    <h3 style="font-weight:900;font-size:20px">سجل كمصور</h3>
-    <input id="pName" placeholder="اسمك" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
-    <input id="pCity" placeholder="المحافظة - مثال: القاهرة" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
-    <input id="pType" placeholder="التخصص - فرح / سيشن" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
-    <input id="pPrice" placeholder="السعر" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
-    <button id="savePhoto" style="width:100%;background:#C9A227;padding:12px;border-radius:999px;font-weight:900;border:none">تسجيل</button>
-    <button onclick="document.getElementById('photoModal').style.display='none'" style="margin-top:8px;background:none;border:none">إلغاء</button>
-    <p id="photoMsg" style="font-size:13px;color:green"></p>
-  </div>`;
-  document.body.appendChild(modal);
-
-  document.querySelectorAll('button,a').forEach(btn=>{
-    if(btn.textContent.includes('سجل كمصور') || btn.textContent.includes('سجل كـ مصور')){
-      btn.onclick = (e)=>{ e.preventDefault(); modal.style.display='flex'; };
-    }
-  });
-  document.getElementById('savePhoto').onclick = async ()=>{
-    try{
-      const { addDoc, collection } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-      await addDoc(collection(window.lensoraDB,"photographers"),{
-        name: document.getElementById('pName').value,
-        city: document.getElementById('pCity').value,
-        type: document.getElementById('pType').value,
-        price: document.getElementById('pPrice').value,
-        created: Date.now()
-      });
-      document.getElementById('photoMsg').innerText = 'تم التسجيل ✅ هتظهر في الموقع بعد الموافقة';
-    }catch(err){ alert('اعمل دخول بجوجل الأول من فوق'); }
-  };
-});
-</script><div id="adminPanel" style="display:none;position:fixed;inset:0;background:#09090b;color:white;z-index:9999;overflow:auto;padding:20px">
-<h2 style="font-size:24px;font-weight:900">لوحة تحكم Lensora <span style="color:#C9A227">.</span></h2>
-<button onclick="document.getElementById('adminPanel').style.display='none'" style="background:white;color:black;padding:8px 16px;border-radius:999px;font-weight:900;margin:10px 0">إغلاق ✕</button>
-<button onclick="loadAdmin()" style="background:#C9A227;padding:8px 16px;border-radius:999px;font-weight:900">تحديث</button>
-<div id="adminData" style="margin-top:15px"></div>
+<div class="flex flex-col gap-3 max-w-xs mx-auto mt-10">
+<a href="booking.html" class="bg-[#C9A227] text-black font-black py-4 rounded-full">احجز مصور</a>
+<a href="photographers.html" class="bg-white text-black font-black py-4 rounded-full">شوف المصورين</a>
+<a href="admin.html" class="bg-zinc-800 font-bold py-3 rounded-full text-sm">دخول الأدمن</a>
 </div>
-<script>
-async function loadAdmin(){
-  try{
-    const { getDocs, collection } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-    let b = await getDocs(collection(window.lensoraDB,"bookings"));
-    let p = await getDocs(collection(window.lensoraDB,"photographers"));
-    let html = `<h3>الحجوزات: ${b.size}</h3>`;
-    b.forEach(d=>{let x=d.data(); html+=`<div style="background:#27272a;padding:10px;border-radius:12px;margin:6px 0">${x.details||''} - ${x.date||''} - ${x.name||''}</div>`});
-    html += `<h3 style="margin-top:15px">المصورين: ${p.size}</h3>`;
-    p.forEach(d=>{let x=d.data(); html+=`<div style="background:#27272a;padding:10px;border-radius:12px;margin:6px 0">${x.name||''} - ${x.city||''} - ${x.type||''} - ${x.price||''}</div>`});
-    if(b.size==0 && p.size==0) html+='<p>لسه مفيش بيانات، جربي تحجزي من الموقع</p>';
-    document.getElementById('adminData').innerHTML=html;
-  }catch(e){ document.getElementById('adminData').innerHTML='اعملي دخول الأول من الموقع'; }
-}
-if(location.hash=='#admin'){ document.getElementById('adminPanel').style.display='block'; loadAdmin(); }
-                                                     </script></body></html>
+
+<p class="text-zinc-500 text-xs mt-10">Lensora © 2026</p>
+</body>
+</html>
