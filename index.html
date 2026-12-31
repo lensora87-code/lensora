@@ -94,4 +94,25 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }catch(err){ alert('اعمل دخول بجوجل الأول من فوق'); }
   };
 });
-</script></body></html>
+</script><div id="adminPanel" style="display:none;position:fixed;inset:0;background:#09090b;color:white;z-index:9999;overflow:auto;padding:20px">
+<h2 style="font-size:24px;font-weight:900">لوحة تحكم Lensora <span style="color:#C9A227">.</span></h2>
+<button onclick="document.getElementById('adminPanel').style.display='none'" style="background:white;color:black;padding:8px 16px;border-radius:999px;font-weight:900;margin:10px 0">إغلاق ✕</button>
+<button onclick="loadAdmin()" style="background:#C9A227;padding:8px 16px;border-radius:999px;font-weight:900">تحديث</button>
+<div id="adminData" style="margin-top:15px"></div>
+</div>
+<script>
+async function loadAdmin(){
+  try{
+    const { getDocs, collection } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    let b = await getDocs(collection(window.lensoraDB,"bookings"));
+    let p = await getDocs(collection(window.lensoraDB,"photographers"));
+    let html = `<h3>الحجوزات: ${b.size}</h3>`;
+    b.forEach(d=>{let x=d.data(); html+=`<div style="background:#27272a;padding:10px;border-radius:12px;margin:6px 0">${x.details||''} - ${x.date||''} - ${x.name||''}</div>`});
+    html += `<h3 style="margin-top:15px">المصورين: ${p.size}</h3>`;
+    p.forEach(d=>{let x=d.data(); html+=`<div style="background:#27272a;padding:10px;border-radius:12px;margin:6px 0">${x.name||''} - ${x.city||''} - ${x.type||''} - ${x.price||''}</div>`});
+    if(b.size==0 && p.size==0) html+='<p>لسه مفيش بيانات، جربي تحجزي من الموقع</p>';
+    document.getElementById('adminData').innerHTML=html;
+  }catch(e){ document.getElementById('adminData').innerHTML='اعملي دخول الأول من الموقع'; }
+}
+if(location.hash=='#admin'){ document.getElementById('adminPanel').style.display='block'; loadAdmin(); }
+                                                     </script></body></html>
