@@ -1,31 +1,108 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LENSORA | لينسورا</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#fff}header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#000;color:#fff}.logo b{font-size:22px;color:#D4AF37}.btn{background:#D4AF37;color:#000;padding:8px 16px;border-radius:20px;font-weight:bold;text-decoration:none}.hero{text-align:center;padding:50px 20px;background:#111;color:#fff}.hero h1{color:#D4AF37;font-size:32px}.search{max-width:600px;margin:20px auto;display:flex;background:#fff;border-radius:30px;overflow:hidden;padding:4px}.search input{flex:1;border:0;outline:0;padding:12px}.search button{background:#D4AF37;border:0;padding:0 20px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:20px}.card{border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #0002;text-align:center;padding-bottom:12px}.card img{width:100%;height:180px;object-fit:cover}footer{background:#000;color:#fff;padding:30px;text-align:center}footer p{color:#ccc;line-height:1.8;max-width:600px;margin:10px auto}</style>
-</head>
-<body>
-<header><div class="logo"><b>LENSORA</b></div><div><a href="#" class="btn">سجل كمصور</a></div></header>
-<div class="hero"><h1>وثّق أجمل لحظاتك</h1><p>أفضل مصوري مصر في مكان واحد</p><div class="search"><input id="s" placeholder="دور باسم المصور أو المكان..."><button onclick="doSearch()">بحث</button></div></div>
-<div class="grid"><div class="card" data-name="أحمد السيد القاهرة"><img src="https://images.unsplash.com/photo-1606216794079-5b9b0d8c5e0a?w=400"><h3>أحمد السيد</h3><p>القاهرة - أفراح</p></div><div class="card" data-name="يوسف محمد الجيزة"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400"><h3>يوسف محمد</h3><p>الجيزة - سيشن</p></div><div class="card" data-name="نورهان علي الإسكندرية"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400"><h3>نورهان علي</h3><p>الإسكندرية - أفراح</p></div></div>
-<footer><h3 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lensora - الرئيسية</title>
+<title>Lensora</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:sans-serif;background:#09090b;color:white}</style>
+<style>body{font-family:sans-serif;background:#09090b;color:white} .page{display:none} .page.active{display:block}</style>
 </head>
-<body class="text-center px-4 pt-16">
-<h1 class="text-5xl font-black">Lensora <span style="color:#C9A227">.</span></h1>
-<p class="text-zinc-400 mt-3">احجز مصورك في دقايق</p>
+<body class="max-w-md mx-auto px-4 pb-10">
 
-<div class="flex flex-col gap-3 max-w-xs mx-auto mt-10">
-<a href="booking.html" class="bg-[#C9A227] text-black font-black py-4 rounded-full">احجز مصور</a>
-<a href="photographers.html" class="bg-white text-black font-black py-4 rounded-full">شوف المصورين</a>
-<a href="admin.html" class="bg-zinc-800 font-bold py-3 rounded-full text-sm">دخول الأدمن</a>
+<!-- ناف بار -->
+<div class="flex justify-between items-center py-4">
+<h1 class="text-2xl font-black">Lensora <span style="color:#C9A227">.</span></h1>
+<button onclick="showPage('adminLogin')" class="text-xs bg-zinc-800 px-3 py-2 rounded-full">أدمن</button>
 </div>
 
-<p class="text-zinc-500 text-xs mt-10">Lensora © 2026</p>
+<!-- صفحة 1: الرئيسية -->
+<div id="home" class="page active text-center pt-10">
+<h2 class="text-4xl font-black">احجز مصورك<br>في دقايق</h2>
+<p class="text-zinc-400 mt-3">أفراح، خطوبة، سيشن، منتجات</p>
+<button onclick="showPage('booking')" class="w-full bg-[#C9A227] text-black font-black py-4 rounded-full mt-8">احجز مصور</button>
+<button onclick="showPage('photographers')" class="w-full bg-white text-black font-black py-4 rounded-full mt-3">شوف المصورين</button>
+</div>
+
+<!-- صفحة 2: الحجز -->
+<div id="booking" class="page">
+<button onclick="showPage('home')" class="text-zinc-400 text-sm">← رجوع</button>
+<h2 class="text-2xl font-black mt-3">احجز مصور</h2>
+<input id="bName" placeholder="اسمك" class="w-full bg-zinc-900 p-3 rounded-xl mt-4 outline-none">
+<input id="bDate" type="date" class="w-full bg-zinc-900 p-3 rounded-xl mt-3 outline-none">
+<input id="bDetails" placeholder="نوع التصوير؟ فرح، سيشن..." class="w-full bg-zinc-900 p-3 rounded-xl mt-3 outline-none">
+<button onclick="saveBooking()" class="w-full bg-[#C9A227] text-black font-black py-3 rounded-full mt-4">تأكيد الحجز</button>
+<p id="bMsg" class="text-green-400 text-sm mt-2 hidden">تم الحجز ✅</p>
+</div>
+
+<!-- صفحة 3: المصورين -->
+<div id="photographers" class="page">
+<button onclick="showPage('home')" class="text-zinc-400 text-sm">← رجوع</button>
+<h2 class="text-2xl font-black mt-3">المصورين</h2>
+<div id="photoList" class="mt-4"></div>
+<button onclick="showPage('join')" class="w-full bg-white text-black font-black py-3 rounded-full mt-4">انضم كمصور</button>
+</div>
+
+<!-- صفحة 4: انضم كمصور -->
+<div id="join" class="page">
+<button onclick="showPage('photographers')" class="text-zinc-400 text-sm">← رجوع</button>
+<h2 class="text-2xl font-black mt-3">انضم كمصور</h2>
+<input id="pName" placeholder="اسمك" class="w-full bg-zinc-900 p-3 rounded-xl mt-4 outline-none">
+<input id="pCity" placeholder="مدينتك" class="w-full bg-zinc-900 p-3 rounded-xl mt-3 outline-none">
+<button onclick="savePhoto()" class="w-full bg-[#C9A227] text-black font-black py-3 rounded-full mt-4">سجل</button>
+<p id="pMsg" class="text-green-400 text-sm mt-2 hidden">تم التسجيل ✅</p>
+</div>
+
+<!-- صفحة 5: دخول الأدمن -->
+<div id="adminLogin" class="page">
+<button onclick="showPage('home')" class="text-zinc-400 text-sm">← رجوع</button>
+<h2 class="text-2xl font-black mt-3">دخول الأدمن</h2>
+<input id="pass" type="password" placeholder="الباسورد" class="w-full bg-zinc-900 p-3 rounded-xl mt-4 outline-none">
+<button onclick="checkPass()" class="w-full bg-[#C9A227] text-black font-black py-3 rounded-full mt-3">دخول</button>
+<p id="err" class="text-red-400 text-sm mt-2 hidden">الباسورد غلط</p>
+</div>
+
+<!-- صفحة 6: لوحة التحكم -->
+<div id="admin" class="page">
+<button onclick="showPage('home')" class="text-zinc-400 text-sm">← رجوع</button>
+<h2 class="text-2xl font-black mt-3">لوحة التحكم</h2>
+<h3 class="font-bold mt-5">الحجوزات</h3>
+<div id="bookingsList" class="mt-2"></div>
+<h3 class="font-bold mt-5">المصورين</h3>
+<div id="photosList" class="mt-2"></div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id=='photographers') loadPhotos();
+}
+function saveBooking(){
+  let b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
+  b.push({name:document.getElementById('bName').value, date:document.getElementById('bDate').value, details:document.getElementById('bDetails').value});
+  localStorage.setItem('lensora_bookings', JSON.stringify(b));
+  document.getElementById('bMsg').classList.remove('hidden');
+}
+function savePhoto(){
+  let p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+  p.push({name:document.getElementById('pName').value, city:document.getElementById('pCity').value});
+  localStorage.setItem('lensora_photographers', JSON.stringify(p));
+  document.getElementById('pMsg').classList.remove('hidden');
+}
+function loadPhotos(){
+  let p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+  document.getElementById('photoList').innerHTML = p.length ? p.map(x=>`<div class="bg-zinc-900 p-3 rounded-xl mb-2">${x.name} - ${x.city}</div>`).join('') : '<p class="text-zinc-400">لسه مفيش مصورين</p>';
+}
+function checkPass(){
+  if(document.getElementById('pass').value==='lensora123'){
+    showPage('admin');
+    let b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
+    let p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+    document.getElementById('bookingsList').innerHTML = b.length ? b.map(x=>`<div class="bg-zinc-900 p-3 rounded-xl mb-2">${x.name} - ${x.date} - ${x.details}</div>`).join('') : 'لسه مفيش حجوزات';
+    document.getElementById('photosList').innerHTML = p.length ? p.map(x=>`<div class="bg-zinc-900 p-3 rounded-xl mb-2">${x.name} - ${x.city}</div>`).join('') : 'لسه مفيش مصورين';
+  } else document.getElementById('err').classList.remove('hidden');
+}
+</script>
 </body>
 </html>
