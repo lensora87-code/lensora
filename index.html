@@ -38,4 +38,60 @@ window.saveBooking = async (name,date,details)=>{
   catch(e){ alert("اعمل دخول الأول"); }
 };
 onAuthStateChanged(auth,(u)=>{ if(u) console.log("logged",u.email); });
+</script><script>
+// إصلاح أزرار لينسورا
+document.addEventListener('DOMContentLoaded', ()=>{
+  // 1. إضافة زرار حجز لكل كارت مصور
+  document.querySelectorAll('div').forEach(card=>{
+    if(card.textContent.includes('أفراح') || card.textContent.includes('سيشن')){
+      if(!card.querySelector('.bookBtn')){
+        let b = document.createElement('button');
+        b.className = 'bookBtn';
+        b.textContent = 'احجز دلوقتي';
+        b.style = 'background:#C9A227;color:black;padding:10px 18px;border-radius:999px;font-weight:900;margin:10px auto;display:block;width:80%;border:none';
+        b.onclick = ()=>{
+          let name = card.querySelector('h3')?.innerText || card.innerText.split('\n')[0] || 'مصور';
+          let date = prompt('اكتب تاريخ الجلسة، مثال: 10-1-2027');
+          if(date) window.saveBooking('عميل', date, 'حجز مع '+name);
+        };
+        card.appendChild(b);
+      }
+    }
+  });
+
+  // 2. إصلاح زرار سجل كمصور
+  let modal = document.createElement('div');
+  modal.id = 'photoModal';
+  modal.style = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;padding:20px';
+  modal.innerHTML = `<div style="background:white;color:black;border-radius:20px;padding:20px;width:100%;max-width:400px;text-align:center">
+    <h3 style="font-weight:900;font-size:20px">سجل كمصور</h3>
+    <input id="pName" placeholder="اسمك" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
+    <input id="pCity" placeholder="المحافظة - مثال: القاهرة" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
+    <input id="pType" placeholder="التخصص - فرح / سيشن" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
+    <input id="pPrice" placeholder="السعر" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0">
+    <button id="savePhoto" style="width:100%;background:#C9A227;padding:12px;border-radius:999px;font-weight:900;border:none">تسجيل</button>
+    <button onclick="document.getElementById('photoModal').style.display='none'" style="margin-top:8px;background:none;border:none">إلغاء</button>
+    <p id="photoMsg" style="font-size:13px;color:green"></p>
+  </div>`;
+  document.body.appendChild(modal);
+
+  document.querySelectorAll('button,a').forEach(btn=>{
+    if(btn.textContent.includes('سجل كمصور') || btn.textContent.includes('سجل كـ مصور')){
+      btn.onclick = (e)=>{ e.preventDefault(); modal.style.display='flex'; };
+    }
+  });
+  document.getElementById('savePhoto').onclick = async ()=>{
+    try{
+      const { addDoc, collection } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+      await addDoc(collection(window.lensoraDB,"photographers"),{
+        name: document.getElementById('pName').value,
+        city: document.getElementById('pCity').value,
+        type: document.getElementById('pType').value,
+        price: document.getElementById('pPrice').value,
+        created: Date.now()
+      });
+      document.getElementById('photoMsg').innerText = 'تم التسجيل ✅ هتظهر في الموقع بعد الموافقة';
+    }catch(err){ alert('اعمل دخول بجوجل الأول من فوق'); }
+  };
+});
 </script></body></html>
