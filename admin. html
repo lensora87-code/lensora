@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>لوحة تحكم Lensora</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-zinc-950 text-white p-5">
+<div class="max-w-5xl mx-auto">
+<h1 class="text-3xl font-black">لوحة تحكم <span class="text-amber-400">Lensora</span></h1>
+<p class="text-gray-400 text-sm mt-1">الصفحة دي ليكي انتي بس، متبعتيش اللينك لحد</p>
+<button id="loginBtn" class="bg-white text-black px-5 py-2 rounded-full font-bold mt-4">دخول بجوجل</button>
+<p id="status" class="text-sm mt-2 text-green-400"></p>
+<div class="grid md:grid-cols-2 gap-4 mt-6">
+<div class="bg-zinc-900 p-4 rounded-3xl"><div class="flex justify-between"><h2 class="font-black text-xl">الحجوزات</h2><span id="bookCount" class="bg-amber-400 text-black px-3 rounded-full font-bold">0</span></div><div id="bookings" class="mt-3 space-y-2 text-sm"></div></div>
+<div class="bg-zinc-900 p-4 rounded-3xl"><div class="flex justify-between"><h2 class="font-black text-xl">المصورين</h2><span id="photoCount" class="bg-amber-400 text-black px-3 rounded-full font-bold">0</span></div><div id="photographers" class="mt-3 space-y-2 text-sm"></div></div>
+</div>
+<button onclick="loadData()" class="mt-4 bg-amber-400 text-black px-6 py-2 rounded-full font-bold">تحديث البيانات</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyBCqM86B3R-oneDzNVBYhbjaIT3zKv_BHg", authDomain: "lensora-1e8f2.firebaseapp.com", projectId: "lensora-1e8f2", storageBucket: "lensora-1e8f2.firebasestorage.app", messagingSenderId: "1022861699560", appId: "1:1022861699560:web:76d032368d88d1d7ec5c5d", measurementId: "G-2ZV75C2GHP" };
+const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
+document.getElementById('loginBtn').onclick = async ()=>{ await signInWithPopup(auth, new GoogleAuthProvider()); };
+onAuthStateChanged(auth,(u)=>{ if(u){ document.getElementById('status').innerText = 'دخلتي كـ '+u.email+' ✅'; loadData(); } });
+window.loadData = async ()=>{
+  let bSnap = await getDocs(collection(db,"bookings"));
+  document.getElementById('bookCount').innerText = bSnap.size;
+  document.getElementById('bookings').innerHTML = '';
+  bSnap.forEach(d=>{ let x=d.data(); document.getElementById('bookings').innerHTML += `<div class="bg-zinc-800 p-3 rounded-2xl"><b>${x.details||'حجز'}</b><br><span class="text-gray-400">${x.name||''} • ${x.date||''}</span></div>`; });
+  let pSnap = await getDocs(collection(db,"photographers"));
+  document.getElementById('photoCount').innerText = pSnap.size;
+  document.getElementById('photographers').innerHTML = '';
+  pSnap.forEach(d=>{ let x=d.data(); document.getElementById('photographers').innerHTML += `<div class="bg-zinc-800 p-3 rounded-2xl"><b>${x.name||''}</b><br><span class="text-gray-400">${x.city||''} • ${x.type||''} • ${x.price||''} ج</span></div>`; });
+  if(bSnap.size==0) document.getElementById('bookings').innerHTML = '<p class="text-gray-400">لسه مفيش حجوزات، جربي تحجزي من الموقع</p>';
+  if(pSnap.size==0) document.getElementById('photographers').innerHTML = '<p class="text-gray-400">لسه مفيش مصورين سجلوا</p>';
+};
+loadData();
+</script></body></html>
