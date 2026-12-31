@@ -1,171 +1,110 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lensora | احجز مصورك</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lensora</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-body{font-family:'Cairo',sans-serif;background:#0A0A0B;color:white}
-.page{display:none}.page.active{display:block}
-.gold{background:linear-gradient(135deg,#E8C55A,#C9A227)}
-.card{border-radius:20px;overflow:hidden;position:relative}
-.card img{width:100%;height:100%;object-fit:cover}
-.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)}
-</style>
+<style>body{font-family:sans-serif;background:#0A0A0B;color:#fff}.page{display:none}.page.active{display:block}.gold{background:linear-gradient(135deg,#E8C55A,#C9A227)}.card{border-radius:20px;overflow:hidden;position:relative}input,select,textarea{outline:none}input,select,textarea{color:#fff}</style>
 </head>
 <body class="max-w-md mx-auto pb-24">
 
 <!-- هيدر -->
-<div class="flex justify-between items-center px-4 py-4 sticky top-0 bg-[#0A0A0B]/90 backdrop-blur z-50">
-<div><h1 class="text-2xl font-black">Lensora <span class="text-[#C9A227]">.</span></h1><p class="text-[11px] text-zinc-400">أفضل مصورين مصر</p></div>
+<div class="flex justify-between items-center px-4 py-3 sticky top-0 bg-[#0A0A0B]/95 z-50">
+<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full gold flex items-center justify-center text-black font-black text-xl">L</div><div><h1 class="text-xl font-black leading-none">Lensora <span class="text-[#C9A227]">.</span></h1><p class="text-[10px] text-zinc-400">أفضل مصورين مصر</p></div></div>
 <button onclick="showPage('adminLogin')" class="bg-zinc-800 px-3 py-2 rounded-full text-xs font-bold">أدمن</button>
 </div>
 
 <!-- الرئيسية -->
 <div id="home" class="page active px-4">
-<!-- هيرو بصورة -->
-<div class="card h-[320px] mt-2">
-<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80">
-<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-5 flex flex-col justify-end">
-<span class="bg-[#C9A227] text-black text-[11px] font-black px-3 py-1 rounded-full w-fit">🔥 الأكثر حجزاً</span>
-<h2 class="text-[32px] font-black leading-[1.1] mt-2">وثّق أجمل<br>يوم في حياتك</h2>
-<p class="text-zinc-300 text-sm mt-1">أفراح • خطوبة • سيشن • منتجات</p>
-<div class="flex gap-2 mt-4">
-<button onclick="showPage('booking')" class="gold text-black font-black px-5 py-3 rounded-full flex-1">احجز الآن →</button>
-<button onclick="showPage('photographers')" class="glass font-bold px-5 py-3 rounded-full">المصورين</button>
-</div>
-</div>
+<div class="card h-[280px] mt-2"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-5 flex flex-col justify-end"><span class="bg-[#C9A227] text-black text-[11px] font-black px-3 py-1 rounded-full w-fit">🔥 الأكثر حجزاً</span><h2 class="text-[30px] font-black leading-[1.1]">وثّق أجمل يوم<br>في حياتك</h2><div class="flex gap-2 mt-3"><button onclick="showPage('photographers')" class="gold text-black font-black px-5 py-3 rounded-full flex-1">احجز الآن →</button></div></div></div>
+
+<!-- بحث -->
+<div class="bg-zinc-900 rounded-2xl p-3 mt-4">
+<input id="searchName" oninput="renderPhotographers()" placeholder="🔍 ابحث بالاسم..." class="w-full bg-zinc-800 p-3 rounded-xl mb-2">
+<div class="flex gap-2"><input id="searchCity" oninput="renderPhotographers()" placeholder="المكان" class="flex-1 bg-zinc-800 p-3 rounded-xl"><input id="searchPrice" type="number" oninput="renderPhotographers()" placeholder="أقصى سعر" class="flex-1 bg-zinc-800 p-3 rounded-xl"></div>
 </div>
 
-<!-- مميزات -->
-<div class="grid grid-cols-3 gap-2 mt-4 text-center">
-<div class="glass p-3 rounded-2xl"><div class="text-xl">⚡</div><p class="text-xs font-bold mt-1">حجز في دقيقة</p></div>
-<div class="glass p-3 rounded-2xl"><div class="text-xl">✅</div><p class="text-xs font-bold mt-1">مصورين موثوقين</p></div>
-<div class="glass p-3 rounded-2xl"><div class="text-xl">💰</div><p class="text-xs font-bold mt-1">أسعار واضحة</p></div>
-</div>
+<h3 class="font-black text-lg mt-5">⭐ الأعلى تقييماً</h3>
+<div id="homePhotos" class="mt-3 space-y-3"></div>
 
-<!-- أقسام -->
-<h3 class="font-black text-lg mt-6">احجز على حسب مناسبتك</h3>
-<div class="grid grid-cols-2 gap-3 mt-3">
-<div class="card h-[130px]" onclick="showPage('booking')"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"><div class="absolute inset-0 bg-black/50 flex flex-col justify-end p-3"><p class="font-black">أفراح 👰</p><p class="text-xs text-zinc-300">من 3500 ج</p></div></div>
-<div class="card h-[130px]" onclick="showPage('booking')"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80"><div class="absolute inset-0 bg-black/50 flex flex-col justify-end p-3"><p class="font-black">خطوبة 💍</p><p class="text-xs text-zinc-300">من 2000 ج</p></div></div>
-<div class="card h-[130px]" onclick="showPage('booking')"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&q=80"><div class="absolute inset-0 bg-black/50 flex flex-col justify-end p-3"><p class="font-black">سيشن 📸</p><p class="text-xs text-zinc-300">من 1200 ج</p></div></div>
-<div class="card h-[130px]" onclick="showPage('booking')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"><div class="absolute inset-0 bg-black/50 flex flex-col justify-end p-3"><p class="font-black">منتجات 🛍️</p><p class="text-xs text-zinc-300">من 800 ج</p></div></div>
-</div>
+<h3 class="font-black text-lg mt-5">📸 آخر البوستات</h3>
+<div id="homePosts" class="mt-3 space-y-3"></div>
 
-<!-- مصورين مميزين -->
-<div class="flex justify-between items-center mt-6"><h3 class="font-black text-lg">مصورين مميزين</h3><button onclick="showPage('photographers')" class="text-[#C9A227] text-sm font-bold">الكل →</button></div>
-<div class="flex gap-3 mt-3 overflow-x-auto pb-2">
-<div class="min-w-[170px] bg-zinc-900 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" class="h-[140px] w-full object-cover"><div class="p-3"><p class="font-black text-sm">أحمد سامي</p><p class="text-xs text-zinc-400">القاهرة • أفراح</p><p class="text-[#C9A227] text-xs font-bold mt-1">⭐ 4.9 • 3500 ج</p></div></div>
-<div class="min-w-[170px] bg-zinc-900 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" class="h-[140px] w-full object-cover"><div class="p-3"><p class="font-black text-sm">نور الهدى</p><p class="text-xs text-zinc-400">الإسكندرية • سيشن</p><p class="text-[#C9A227] text-xs font-bold mt-1">⭐ 5.0 • 1800 ج</p></div></div>
-<div class="min-w-[170px] bg-zinc-900 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" class="h-[140px] w-full object-cover"><div class="p-3"><p class="font-black text-sm">عمر خالد</p><p class="text-xs text-zinc-400">الجيزة • منتجات</p><p class="text-[#C9A227] text-xs font-bold mt-1">⭐ 4.8 • 1200 ج</p></div></div>
-</div>
-
-<!-- آراء -->
-<div class="bg-zinc-900 rounded-2xl p-4 mt-6"><p class="text-[#C9A227]">★★★★★</p><p class="text-sm mt-1">"أحلى تجربة، المصور وصل في معاده والصور طلعت تحفة، فرحي بقى ذكرى جميلة"</p><p class="text-xs text-zinc-400 mt-2">- سارة، القاهرة</p></div>
-</div>
-
-<!-- الحجز -->
-<div id="booking" class="page px-4 pt-4">
-<button onclick="showPage('home')" class="text-zinc-400">← رجوع</button>
-<h2 class="text-2xl font-black mt-2">احجز مصورك</h2>
-<div class="bg-zinc-900 rounded-2xl p-4 mt-4">
-<input id="bName" placeholder="اسمك" class="w-full bg-zinc-800 p-3 rounded-xl outline-none mb-3">
-<input id="bDate" type="date" class="w-full bg-zinc-800 p-3 rounded-xl outline-none mb-3">
-<select id="bDetails" class="w-full bg-zinc-800 p-3 rounded-xl outline-none"><option>فرح</option><option>خطوبة</option><option>سيشن</option><option>منتجات</option></select>
-<button onclick="saveBooking()" class="w-full gold text-black font-black py-3 rounded-full mt-4">تأكيد الحجز ✅</button>
-<p id="bMsg" class="text-green-400 text-center mt-2 hidden">تم الحجز، هنكلمك للتأكيد ❤️</p>
-</div>
+<div class="text-center text-zinc-500 text-xs py-6">Developed by Raghad Elsayed ❤️</div>
 </div>
 
 <!-- المصورين -->
-<div id="photographers" class="page px-4 pt-4">
-<button onclick="showPage('home')" class="text-zinc-400">← رجوع</button>
-<h2 class="text-2xl font-black mt-2">كل المصورين</h2>
-<div id="photoList" class="mt-4 space-y-3"></div>
-<button onclick="showPage('join')" class="w-full bg-white text-black font-black py-3 rounded-full mt-4">انضم كمصور +</button>
+<div id="photographers" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">المصورين</h2><div id="photoList" class="mt-4"></div></div>
+
+<!-- بروفايل مصور -->
+<div id="profile" class="page px-4 pt-2"><button onclick="showPage('photographers')" class="text-zinc-400">← رجوع</button><div id="profileBox"></div></div>
+
+<!-- حجز -->
+<div id="booking" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">احجز مصور</h2><p id="bookingFor" class="text-sm text-zinc-400 mt-1"></p><div class="bg-zinc-900 rounded-2xl p-4 mt-3 space-y-3"><input id="bName" placeholder="اسمك *" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="bPhone" placeholder="رقم التليفون *" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="bDate" type="date" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="bPlace" placeholder="مكان المناسبة *" class="w-full bg-zinc-800 p-3 rounded-xl"><select id="bType" class="w-full bg-zinc-800 p-3 rounded-xl"><option>فرح</option><option>خطوبة</option><option>سيشن</option><option>منتجات</option></select><button onclick="saveBooking()" class="w-full gold text-black font-black py-3 rounded-full">تأكيد الحجز → افتح الشات 💬</button></div></div>
+
+<!-- شات -->
+<div id="chat" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">شات الحجز 💬</h2><p id="chatInfo" class="text-xs text-zinc-400"></p><div id="chatBox" class="bg-zinc-900 rounded-2xl p-3 mt-3 h-[320px] overflow-y-auto space-y-2"></div><div class="flex gap-2 mt-3"><input id="chatInput" placeholder="اكتب..." class="flex-1 bg-zinc-800 p-3 rounded-full"><button onclick="sendMsg('عميل')" class="gold text-black font-black px-4 rounded-full">إرسال</button></div></div>
+
+<!-- انضم كمصور -->
+<div id="join" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">انضم كمصور 📸</h2><div class="bg-zinc-900 rounded-2xl p-4 mt-3 space-y-3"><input id="jName" placeholder="اسمك" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="jPhone" placeholder="رقم التليفون" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="jCity" placeholder="مدينتك" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="jPrice" type="number" placeholder="سعرك (ج)" class="w-full bg-zinc-800 p-3 rounded-xl"><select id="jPackage" class="w-full bg-zinc-800 p-3 rounded-xl"><option value="Basic">باقة Basic - 3 بوستات - 100ج/شهر</option><option value="Pro">باقة Pro - 10 بوستات - 250ج/شهر</option><option value="VIP">باقة VIP - بوستات غير محدودة - 500ج/شهر</option></select><button onclick="joinPhoto()" class="w-full gold text-black font-black py-3 rounded-full">قدم طلب انضمام</button><p id="joinMsg" class="text-green-400 hidden text-center">تم إرسال طلبك، الأدمن هيراجعك ✅</p></div>
+<p class="text-center mt-3 text-sm text-zinc-400">عندك أكاونت؟ <button onclick="showPage('photoLogin')" class="text-[#C9A227] font-bold">دخول المصور</button></p></div>
+
+<!-- دخول مصور -->
+<div id="photoLogin" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">دخول المصور</h2><input id="loginPhone" placeholder="رقم التليفون اللي سجلت بيه" class="w-full bg-zinc-800 p-3 rounded-xl mt-4"><button onclick="photoLogin()" class="w-full gold text-black font-black py-3 rounded-full mt-3">دخول</button><p id="loginErr" class="text-red-400 hidden mt-2">مش لاقي الأكاونت أو لسه متوافقش عليه</p></div>
+
+<!-- لوحة المصور -->
+<div id="photoDash" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">لوحة المصور</h2><div id="dashInfo" class="bg-zinc-900 rounded-2xl p-4 mt-3"></div><h3 class="font-bold mt-4">نزل بوست جديد</h3><div class="bg-zinc-900 rounded-2xl p-4 mt-2 space-y-3"><input id="postImg" placeholder="لينك صورة (أو سيبه فاضي لصورة افتراضية)" class="w-full bg-zinc-800 p-3 rounded-xl"><input id="postCap" placeholder="وصف البوست" class="w-full bg-zinc-800 p-3 rounded-xl"><button onclick="addPost()" class="w-full gold text-black font-black py-3 rounded-full">نشر البوست</button><p id="postMsg" class="text-xs text-zinc-400"></p></div><h3 class="font-bold mt-4">بوستاتي</h3><div id="myPosts" class="mt-2 space-y-3"></div><h3 class="font-bold mt-4">حجوزاتي</h3><div id="myBookings" class="mt-2"></div></div>
+
+<!-- أدمن دخول -->
+<div id="adminLogin" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">دخول الإدارة</h2><input id="pass" type="password" placeholder="الباسورد" class="w-full bg-zinc-800 p-3 rounded-xl mt-4"><button onclick="checkPass()" class="w-full gold text-black font-black py-3 rounded-full mt-3">دخول</button><p id="err" class="text-red-400 hidden mt-2">الباسورد غلط</p></div>
+
+<!-- لوحة الأدمن -->
+<div id="admin" class="page px-4 pt-2"><button onclick="showPage('home')" class="text-zinc-400">← رجوع</button><h2 class="text-2xl font-black mt-2">لوحة الإدارة 👑</h2>
+<div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-zinc-900 p-3 rounded-2xl"><p id="statPhoto" class="font-black text-xl">0</p><p class="text-xs text-zinc-400">مصور</p></div><div class="bg-zinc-900 p-3 rounded-2xl"><p id="statBook" class="font-black text-xl">0</p><p class="text-xs text-zinc-400">حجز</p></div><div class="bg-zinc-900 p-3 rounded-2xl"><p id="statPost" class="font-black text-xl">0</p><p class="text-xs text-zinc-400">بوست</p></div></div>
+<h3 class="font-bold mt-5">طلبات المصورين (قبول / رفض)</h3><div id="adminPhotos" class="mt-2 space-y-3"></div>
+<h3 class="font-bold mt-5">الحجوزات</h3><div id="adminBookings" class="mt-2"></div>
+<button onclick="showPage('chat');loadChat('admin')" class="w-full bg-white text-black font-black py-3 rounded-full mt-4">💬 افتح الشات</button>
 </div>
 
-<!-- انضم -->
-<div id="join" class="page px-4 pt-4">
-<button onclick="showPage('photographers')" class="text-zinc-400">← رجوع</button>
-<h2 class="text-2xl font-black mt-2">انضم كمصور</h2>
-<input id="pName" placeholder="اسمك" class="w-full bg-zinc-800 p-3 rounded-xl mt-4 outline-none">
-<input id="pCity" placeholder="مدينتك" class="w-full bg-zinc-800 p-3 rounded-xl mt-3 outline-none">
-<button onclick="savePhoto()" class="w-full gold text-black font-black py-3 rounded-full mt-3">سجل الآن</button>
-<p id="pMsg" class="text-green-400 hidden mt-2">تم التسجيل ✅</p>
-</div>
-
-<!-- أدمن -->
-<div id="adminLogin" class="page px-4 pt-4">
-<button onclick="showPage('home')" class="text-zinc-400">← رجوع</button>
-<h2 class="text-2xl font-black mt-2">دخول الأدمن</h2>
-<input id="pass" type="password" placeholder="الباسورد" class="w-full bg-zinc-800 p-3 rounded-xl mt-4 outline-none">
-<button onclick="checkPass()" class="w-full gold text-black font-black py-3 rounded-full mt-3">دخول</button>
-<p id="err" class="text-red-400 hidden mt-2">الباسورد غلط</p>
-</div>
-
-<div id="admin" class="page px-4 pt-4">
-<button onclick="showPage('home')" class="text-zinc-400">← رجوع</button>
-<h2 class="text-2xl font-black mt-2">لوحة التحكم</h2>
-<h3 class="font-bold mt-5">الحجوزات</h3><div id="bookingsList" class="mt-2"></div>
-<h3 class="font-bold mt-5">المصورين</h3><div id="photosList" class="mt-2"></div>
-</div>
-
-<!-- ناف بار سفلي -->
-<div class="sticky bottom-0 bg-[#111113] border-t border-zinc-800 flex justify-around py-4 text-xs font-bold mt-6" style="position:sticky;z-index:99">
-<button onclick="showPage('home')">🏠 الرئيسية</button>
-<button onclick="showPage('booking')">📅 احجز</button>
-<button onclick="showPage('photographers')">📸 المصورين</button>
-<button onclick="showPage('join')">➕ انضم</button>
-</div>
+<!-- ناف بار -->
+<div class="sticky bottom-0 bg-[#111113] border-t border-zinc-800 flex justify-around py-4 text-xs font-bold mt-6" style="z-index:99"><button onclick="showPage('home')">🏠 الرئيسية</button><button onclick="showPage('photographers')">📸 المصورين</button><button onclick="showPage('join')">➕ انضم</button><button onclick="showPage('photoLogin')">👤 حسابي</button></div>
 
 <script>
-window.showPage = function(id){
-  var pages = document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active'); }
-  var el = document.getElementById(id);
-  if(el){ el.classList.add('active'); }
-  window.scrollTo(0,0);
-  if(id=='photographers') loadPhotos();
+let photos = JSON.parse(localStorage.getItem('lensora_photos')||'[]');
+let bookings = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
+let posts = JSON.parse(localStorage.getItem('lensora_posts')||'[]');
+let chats = JSON.parse(localStorage.getItem('lensora_chats')||'{}');
+let reviews = JSON.parse(localStorage.getItem('lensora_reviews')||'[]');
+let currentPhotoId = null, currentBookingId = null, currentChatKey = 'general', currentPhotographer = null;
+if(photos.length==0){ photos=[{id:1,name:'أحمد سامي',phone:'01000000001',city:'القاهرة',price:3500,package:'VIP',status:'approved',expiry:Date.now()+30*86400000,rating:4.9,reviews:12,img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'},{id:2,name:'نور الهدى',phone:'01000000002',city:'الإسكندرية',price:1800,package:'Pro',status:'approved',expiry:Date.now()+30*86400000,rating:5.0,reviews:20,img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400'}]; saveAll(); }
+function saveAll(){ localStorage.setItem('lensora_photos',JSON.stringify(photos)); localStorage.setItem('lensora_bookings',JSON.stringify(bookings)); localStorage.setItem('lensora_posts',JSON.stringify(posts)); localStorage.setItem('lensora_chats',JSON.stringify(chats)); localStorage.setItem('lensora_reviews',JSON.stringify(reviews)); }
+function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); if(id=='home'||id=='photographers') renderPhotographers(); }
+function getLimit(pkg){ return pkg=='Basic'?3: pkg=='Pro'?10: 999; }
+function renderPhotographers(){
+  let qN=(document.getElementById('searchName')?.value||'').toLowerCase(), qC=(document.getElementById('searchCity')?.value||'').toLowerCase(), qP=parseInt(document.getElementById('searchPrice')?.value||'999999');
+  let list = photos.filter(p=>p.status=='approved' && p.name.toLowerCase().includes(qN) && p.city.toLowerCase().includes(qC) && p.price<=qP).sort((a,b)=>b.rating-a.rating);
+  let html = list.map(p=>`<div class="bg-zinc-900 rounded-2xl p-3 flex gap-3 items-center"><img src="${p.img}" class="w-16 h-16 rounded-xl object-cover"><div class="flex-1"><p class="font-black">${p.name} ${p.package=='VIP'?'👑':''}</p><p class="text-xs text-zinc-400">${p.city} • ${p.package}</p><p class="text-[#C9A227] text-xs font-bold">⭐ ${p.rating} (${p.reviews} تقييم) • ${p.price}ج</p></div><button onclick="openProfile(${p.id})" class="gold text-black text-xs font-black px-3 py-2 rounded-full">عرض</button></div>`).join('') || '<p class="text-zinc-400">مفيش مصورين بالبحث ده</p>';
+  document.getElementById('photoList').innerHTML=html;
+  document.getElementById('homePhotos').innerHTML=html;
+  let ph = posts.slice(-5).reverse().map(po=>{let ph2=photos.find(x=>x.id==po.photoId);return `<div class="bg-zinc-900 rounded-2xl overflow-hidden"><img src="${po.img}" class="w-full h-[200px] object-cover"><div class="p-3"><p class="text-sm">${po.caption}</p><p class="text-xs text-zinc-400">بواسطة ${ph2?ph2.name:'مصور'}</p></div></div>`}).join('') || '<p class="text-zinc-400">لسه مفيش بوستات</p>';
+  document.getElementById('homePosts').innerHTML=ph;
 }
-function saveBooking(){
-  var b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
-  b.push({name:document.getElementById('bName').value, date:document.getElementById('bDate').value, details:document.getElementById('bDetails').value});
-  localStorage.setItem('lensora_bookings', JSON.stringify(b));
-  document.getElementById('bMsg').classList.remove('hidden');
-  alert('تم الحجز ✅');
-}
-function savePhoto(){
-  var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
-  p.push({name:document.getElementById('pName').value, city:document.getElementById('pCity').value});
-  localStorage.setItem('lensora_photographers', JSON.stringify(p));
-  document.getElementById('pMsg').classList.remove('hidden');
-}
-function loadPhotos(){
-  var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
-  var html = '';
-  if(p.length==0){ html = '<p class="text-zinc-400">لسه مفيش مصورين جدد، دول المميزين:</p>'; }
-  var base = [
-    {name:'أحمد سامي', city:'القاهرة - أفراح', img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'},
-    {name:'نور الهدى', city:'الإسكندرية - سيشن', img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400'}
-  ];
-  var all = base.concat(p.map(function(x){ return {name:x.name, city:x.city, img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400'}; }));
-  all.forEach(function(x){
-    html += '<div class="bg-zinc-900 rounded-2xl p-3 flex gap-3 items-center mb-3"><img src="'+x.img+'" class="w-16 h-16 rounded-xl object-cover"><div><p class="font-black">'+x.name+'</p><p class="text-xs text-zinc-400">'+x.city+'</p></div><button onclick="showPage(\'booking\')" class="mr-auto bg-[#C9A227] text-black text-xs font-black px-3 py-2 rounded-full">احجز</button></div>';
-  });
-  document.getElementById('photoList').innerHTML = html;
-}
-function checkPass(){
-  if(document.getElementById('pass').value==='lensora123'){
-    showPage('admin');
-    var b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
-    var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
-    document.getElementById('bookingsList').innerHTML = b.length ? b.map(function(x){ return '<div class="bg-zinc-900 p-3 rounded-xl mb-2">'+x.name+' - '+x.date+' - '+x.details+'</div>'; }).join('') : 'لسه مفيش حجوزات';
-    document.getElementById('photosList').innerHTML = p.length ? p.map(function(x){ return '<div class="bg-zinc-900 p-3 rounded-xl mb-2">'+x.name+' - '+x.city+'</div>'; }).join('') : 'لسه مفيش مصورين';
-  } else { document.getElementById('err').classList.remove('hidden'); }
-}
-loadPhotos();
+function openProfile(id){ currentPhotoId=id; let p=photos.find(x=>x.id==id); let pPosts=posts.filter(x=>x.photoId==id); document.getElementById('profileBox').innerHTML=`<img src="${p.img}" class="w-full h-[240px] object-cover rounded-2xl"><h2 class="text-2xl font-black mt-3">${p.name} ${p.package=='VIP'?'👑':''}</h2><p class="text-zinc-400 text-sm">${p.city} • باقة ${p.package} • ⭐ ${p.rating} (${p.reviews} تقييم)</p><p class="font-black text-[#C9A227] mt-1">${p.price} ج / سيشن</p><div class="flex gap-2 mt-4"><button onclick="startBooking(${p.id})" class="gold text-black font-black flex-1 py-3 rounded-full">📅 احجز</button><button onclick="startChat(${p.id})" class="bg-white text-black font-black flex-1 py-3 rounded-full">💬 تواصل</button></div><h3 class="font-bold mt-5">بوستات المصور</h3><div class="mt-2 space-y-3">${pPosts.map(x=>`<div class="bg-zinc-900 rounded-2xl overflow-hidden"><img src="${x.img}" class="w-full h-[180px] object-cover"><p class="p-3 text-sm">${x.caption}</p></div>`).join('')||'لسه منزلش بوستات'}</div><h3 class="font-bold mt-5">قيّم المصور</h3><div class="flex gap-1 mt-2">${[1,2,3,4,5].map(n=>`<button onclick="rate(${p.id},${n})" class="text-2xl">⭐</button>`).join('')}</div><input id="fbText" placeholder="اكتب رأيك..." class="w-full bg-zinc-800 p-3 rounded-xl mt-2"><button onclick="sendFeedback(${p.id})" class="w-full bg-white text-black font-black py-2 rounded-full mt-2">إرسال تقييم</button><div class="mt-3">${reviews.filter(r=>r.photoId==id).map(r=>`<div class="bg-zinc-900 p-3 rounded-xl mb-2 text-sm">⭐ ${r.stars} - ${r.text}</div>`).join('')}</div>`; showPage('profile'); }
+function rate(id,n){ let p=photos.find(x=>x.id==id); p.rating=((p.rating*p.reviews)+n)/(p.reviews+1); p.reviews++; saveAll(); alert('شكراً لتقييمك ⭐ '+n); renderPhotographers(); openProfile(id); }
+function sendFeedback(id){ let t=document.getElementById('fbText').value; if(!t) return; reviews.push({photoId:id,stars:5,text:t}); saveAll(); alert('تم إرسال رأيك ✅'); openProfile(id); }
+function startBooking(id){ currentPhotoId=id; let p=photos.find(x=>x.id==id); document.getElementById('bookingFor').innerText='هتحجز مع: '+p.name; showPage('booking'); }
+function saveBooking(){ let name=document.getElementById('bName').value, phone=document.getElementById('bPhone').value, date=document.getElementById('bDate').value, place=document.getElementById('bPlace').value; if(!name||!phone||!date||!place){ alert('اكتب كل البيانات'); return; } let b={id:Date.now(),photoId:currentPhotoId,name,phone,date,place,type:document.getElementById('bType').value,status:'جديد'}; bookings.push(b); currentBookingId=b.id; currentChatKey='book_'+b.id; chats[currentChatKey]=[{from:'system',text:'حجز جديد: '+name+' - '+date+' - '+place}]; saveAll(); showPage('chat'); loadChat('عميل'); }
+function startChat(photoId){ currentPhotoId=photoId; currentChatKey='photo_'+photoId; if(!chats[currentChatKey]) chats[currentChatKey]=[{from:'admin',text:'أهلاً بيك ❤️ اسأل المصور عن أي حاجة'}]; saveAll(); showPage('chat'); loadChat('عميل'); }
+function loadChat(who){ document.getElementById('chatInfo').innerText='شات الحجز - '+currentChatKey; let arr=chats[currentChatKey]||[]; document.getElementById('chatBox').innerHTML=arr.map(m=>{ if(m.from=='system') return `<div class="text-center text-xs text-zinc-400">${m.text}</div>`; if(m.from=='عميل') return `<div class="bg-[#C9A227] text-black p-2 rounded-2xl ml-10 text-sm">${m.text}</div>`; return `<div class="bg-zinc-700 p-2 rounded-2xl mr-10 text-sm">${m.text}</div>`; }).join(''); let box=document.getElementById('chatBox'); box.scrollTop=box.scrollHeight; }
+function sendMsg(who){ let inp=document.getElementById('chatInput'); if(!inp.value.trim()) return; if(!chats[currentChatKey]) chats[currentChatKey]=[]; chats[currentChatKey].push({from:who,text:inp.value}); saveAll(); inp.value=''; loadChat(); }
+function joinPhoto(){ let name=document.getElementById('jName').value, phone=document.getElementById('jPhone').value; if(!name||!phone){ alert('اكتب اسمك ورقمك'); return; } photos.push({id:Date.now(),name,phone,city:document.getElementById('jCity').value,price:parseInt(document.getElementById('jPrice').value||'1000'),package:document.getElementById('jPackage').value,status:'pending',expiry:Date.now()+30*86400000,rating:5.0,reviews:0,img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400'}); saveAll(); document.getElementById('joinMsg').classList.remove('hidden'); }
+function photoLogin(){ let ph=document.getElementById('loginPhone').value; let p=photos.find(x=>x.phone==ph); if(!p||p.status!='approved'){ document.getElementById('loginErr').classList.remove('hidden'); return; } currentPhotographer=p; let myP=posts.filter(x=>x.photoId==p.id); let myB=bookings.filter(x=>x.photoId==p.id); document.getElementById('dashInfo').innerHTML=`<p class="font-black text-lg">${p.name}</p><p class="text-sm text-zinc-400">باقة ${p.package} • تنتهي ${new Date(p.expiry).toLocaleDateString('ar-EG')} • بوستاتك: ${myP.length} / ${getLimit(p.package)}</p><p class="text-[#C9A227] text-sm font-bold">⭐ ${p.rating} (${p.reviews} تقييم)</p>`; document.getElementById('myPosts').innerHTML=myP.map(x=>`<div class="bg-zinc-800 rounded-2xl overflow-hidden"><img src="${x.img}" class="w-full h-[150px] object-cover"><p class="p-3 text-sm">${x.caption}</p></div>`).join('')||'لسه منزلتش بوستات'; document.getElementById('myBookings').innerHTML=myB.map(b=>`<div class="bg-zinc-800 p-3 rounded-xl mb-2 text-sm">${b.name} - ${b.phone} - ${b.date} - ${b.place} <button onclick="currentChatKey='book_${b.id}';showPage('chat');loadChat('مصور')" class="gold text-black px-2 py-1 rounded-full text-xs font-black">💬 رد</button></div>`).join('')||'مفيش حجوزات'; showPage('photoDash'); }
+function addPost(){ if(!currentPhotographer) return; let myP=posts.filter(x=>x.photoId==currentPhotographer.id); if(myP.length>=getLimit(currentPhotographer.package)){ document.getElementById('postMsg').innerText='وصلت لحد الباقة! جدد باقتك من الأدمن عشان تنزل أكتر'; return; } let img=document.getElementById('postImg').value||'https://images.unsplash.com/photo-1519741497674-611481863552?w=600'; posts.push({photoId:currentPhotographer.id,img,caption:document.getElementById('postCap').value||'بوست جديد 📸'}); saveAll(); document.getElementById('postMsg').innerText='تم نشر البوست ✅'; photoLogin2(); }
+function photoLogin2(){ let p=currentPhotographer; let myP=posts.filter(x=>x.photoId==p.id); document.getElementById('myPosts').innerHTML=myP.map(x=>`<div class="bg-zinc-800 rounded-2xl overflow-hidden"><img src="${x.img}" class="w-full h-[150px] object-cover"><p class="p-3 text-sm">${x.caption}</p></div>`).join(''); }
+function checkPass(){ if(document.getElementById('pass').value==='lensora123'){ showPage('admin'); renderAdmin(); } else document.getElementById('err').classList.remove('hidden'); }
+function renderAdmin(){ document.getElementById('statPhoto').innerText=photos.filter(p=>p.status=='approved').length; document.getElementById('statBook').innerText=bookings.length; document.getElementById('statPost').innerText=posts.length; document.getElementById('adminPhotos').innerHTML=photos.map(p=>`<div class="bg-zinc-900 p-3 rounded-2xl"><p class="font-black">${p.name} - ${p.city} - ${p.package} - ${p.price}ج - ${p.status=='approved'?'✅ مقبول':'⏳ معلق'}</p><p class="text-xs text-zinc-400">ينتهي: ${new Date(p.expiry).toLocaleDateString('ar-EG')}</p><div class="flex gap-2 mt-2"><button onclick="adminAction(${p.id},'approve')" class="bg-green-500 text-black text-xs font-black px-3 py-1 rounded-full">قبول</button><button onclick="adminAction(${p.id},'reject')" class="bg-red-500 text-xs font-black px-3 py-1 rounded-full">رفض</button><button onclick="adminAction(${p.id},'renew')" class="bg-[#C9A227] text-black text-xs font-black px-3 py-1 rounded-full">تجديد شهر</button><button onclick="adminAction(${p.id},'delete')" class="bg-zinc-700 text-xs font-black px-3 py-1 rounded-full">مسح الأكاونت 🗑️</button></div></div>`).join(''); document.getElementById('adminBookings').innerHTML=bookings.map(b=>{let ph=photos.find(x=>x.id==b.photoId);return `<div class="bg-zinc-900 p-3 rounded-xl mb-2 text-sm">${b.name} - ${b.phone} - ${b.date} - ${b.place} - مع ${ph?ph.name:'مصور'} - ${b.status}</div>`}).join('')||'مفيش حجوزات'; }
+function adminAction(id,act){ let i=photos.findIndex(x=>x.id==id); if(act=='approve') photos[i].status='approved'; if(act=='reject') photos[i].status='rejected'; if(act=='renew') photos[i].expiry=Date.now()+30*86400000; if(act=='delete') photos.splice(i,1); saveAll(); renderAdmin(); }
+renderPhotographers();
 </script>
+</body>
+</html>
