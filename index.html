@@ -115,7 +115,7 @@ body{font-family:'Cairo',sans-serif;background:#0A0A0B;color:white}
 </div>
 
 <!-- ناف بار سفلي -->
-<div class="fixed bottom-0 left-0 right-0 bg-[#111113]/95 backdrop-blur border-t border-zinc-800 max-w-md mx-auto flex justify-around py-3 text-xs font-bold">
+<div class="sticky bottom-0 bg-[#111113] border-t border-zinc-800 flex justify-around py-4 text-xs font-bold mt-6" style="position:sticky;z-index:99">
 <button onclick="showPage('home')">🏠 الرئيسية</button>
 <button onclick="showPage('booking')">📅 احجز</button>
 <button onclick="showPage('photographers')">📸 المصورين</button>
@@ -123,8 +123,49 @@ body{font-family:'Cairo',sans-serif;background:#0A0A0B;color:white}
 </div>
 
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id=='photographers')loadPhotos();}
-function saveBooking(){let b=JSON.parse(localStorage.getItem('lensora_bookings')||'[]');b.push({name:document.getElementById('bName').value,date:document.getElementById('bDate').value,details:document.getElementById('bDetails').value});localStorage.setItem('lensora_bookings',JSON.stringify(b));document.getElementById('bMsg').classList.remove('hidden');}
-function savePhoto(){let p=JSON.parse(localStorage.getItem('lensora_photographers')||'[]');p.push({name:document.getElementById('pName').value,city:document.getElementById('pCity').value});localStorage.setItem('lensora_photographers',JSON.stringify(p));document.getElementById('pMsg').classList.remove('hidden');}
-function loadPhotos(){let p=JSON.parse(localStorage.getItem('lensora_photographers')||'[]');let base=[{name:'أحمد سامي',city:'القاهرة - أفراح',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'},{name:'نور الهدى',city:'الإسكندرية - سيشن',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400'}];let all=[...base,...p.map(x=>({name:x.name,city:x.city,img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400'}))];document.getElementById('photoList').innerHTML=all.map(x=>`<div class="bg-zinc-900 rounded-2xl overflow-hidden flex gap-3 p-3 items-center"><img src="${x.img}" class="w-16 h-16 rounded-xl object-cover"><div><p class="font-black">${x.name}</p><p class="text-xs text-zinc-400">${x.city}</p><p class="text-[#C9A227] text-xs font-bold">⭐ 4.9</p></div><button onclick="showPage('booking')" class="mr-auto gold text-black text-xs font-black px-3 py-2 rounded-full">احجز</button></div>`).join('');}
-function checkPass(){if(document.getElementById('pass').value==='lensora123'){showPage('admin');let b=JSON.parse(localStorage.getItem('lensora_bookings')||'[]');let p=JSON.parse(localStorage.getItem('lensora_photographers')||'[]');document.getElementById('bookingsList').innerHTML=b.length?b.map(x=>`<div class="bg-zinc
+window.showPage = function(id){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++){ pages[i].classList.remove('active'); }
+  var el = document.getElementById(id);
+  if(el){ el.classList.add('active'); }
+  window.scrollTo(0,0);
+  if(id=='photographers') loadPhotos();
+}
+function saveBooking(){
+  var b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
+  b.push({name:document.getElementById('bName').value, date:document.getElementById('bDate').value, details:document.getElementById('bDetails').value});
+  localStorage.setItem('lensora_bookings', JSON.stringify(b));
+  document.getElementById('bMsg').classList.remove('hidden');
+  alert('تم الحجز ✅');
+}
+function savePhoto(){
+  var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+  p.push({name:document.getElementById('pName').value, city:document.getElementById('pCity').value});
+  localStorage.setItem('lensora_photographers', JSON.stringify(p));
+  document.getElementById('pMsg').classList.remove('hidden');
+}
+function loadPhotos(){
+  var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+  var html = '';
+  if(p.length==0){ html = '<p class="text-zinc-400">لسه مفيش مصورين جدد، دول المميزين:</p>'; }
+  var base = [
+    {name:'أحمد سامي', city:'القاهرة - أفراح', img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'},
+    {name:'نور الهدى', city:'الإسكندرية - سيشن', img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400'}
+  ];
+  var all = base.concat(p.map(function(x){ return {name:x.name, city:x.city, img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400'}; }));
+  all.forEach(function(x){
+    html += '<div class="bg-zinc-900 rounded-2xl p-3 flex gap-3 items-center mb-3"><img src="'+x.img+'" class="w-16 h-16 rounded-xl object-cover"><div><p class="font-black">'+x.name+'</p><p class="text-xs text-zinc-400">'+x.city+'</p></div><button onclick="showPage(\'booking\')" class="mr-auto bg-[#C9A227] text-black text-xs font-black px-3 py-2 rounded-full">احجز</button></div>';
+  });
+  document.getElementById('photoList').innerHTML = html;
+}
+function checkPass(){
+  if(document.getElementById('pass').value==='lensora123'){
+    showPage('admin');
+    var b = JSON.parse(localStorage.getItem('lensora_bookings')||'[]');
+    var p = JSON.parse(localStorage.getItem('lensora_photographers')||'[]');
+    document.getElementById('bookingsList').innerHTML = b.length ? b.map(function(x){ return '<div class="bg-zinc-900 p-3 rounded-xl mb-2">'+x.name+' - '+x.date+' - '+x.details+'</div>'; }).join('') : 'لسه مفيش حجوزات';
+    document.getElementById('photosList').innerHTML = p.length ? p.map(function(x){ return '<div class="bg-zinc-900 p-3 rounded-xl mb-2">'+x.name+' - '+x.city+'</div>'; }).join('') : 'لسه مفيش مصورين';
+  } else { document.getElementById('err').classList.remove('hidden'); }
+}
+loadPhotos();
+</script>
